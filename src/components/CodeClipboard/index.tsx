@@ -1,7 +1,3 @@
-"use client";
-
-import { setTimeout } from "timers";
-
 import { useState } from "react";
 
 import { BiCopy } from "react-icons/bi";
@@ -18,7 +14,7 @@ const CodeClipboard = ({ text }: Props) => {
   const copy = () => {
     navigator.clipboard.writeText(text);
     setIsCopied(true);
-    setTimeout(() => {
+    window.setTimeout(() => {
       setIsCopied(false);
     }, 300);
   };

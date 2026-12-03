@@ -1,5 +1,3 @@
-"use client";
-
 import { CSSProperties } from "react";
 
 import style from "react-syntax-highlighter/dist/esm/styles/hljs/atom-one-dark";

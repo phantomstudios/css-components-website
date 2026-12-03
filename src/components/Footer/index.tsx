@@ -1,6 +1,4 @@
 import { GoX } from "react-icons/go";
-import Link from "next/link";
-import Image from "next/image";
 
 import { FooterWrapper, FooterLogos } from "./styles";
 
@@ -9,7 +7,7 @@ const Footer = () => {
     <FooterWrapper>
       <FooterLogos>
         <a href="#hero">
-          <Image
+          <img
             src="/logo.svg"
             alt="CSS Components logo"
             width={32}
@@ -18,7 +16,7 @@ const Footer = () => {
         </a>
         <GoX />
         <a href="https://www.phantom.land" target="_blank" rel="noreferrer">
-          <Image
+          <img
             src="/phntm-logo.svg"
             alt="Phantom logo"
             width={36}
@@ -28,9 +26,9 @@ const Footer = () => {
       </FooterLogos>
       <p>
         CSS Components was made with ❤️ at
-        <Link href="https://www.phantom.land" target="_blank">
+        <a href="https://www.phantom.land" target="_blank" rel="noreferrer">
           Phantom.land
-        </Link>
+        </a>
       </p>
     </FooterWrapper>
   );

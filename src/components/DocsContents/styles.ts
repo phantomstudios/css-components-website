@@ -1,4 +1,4 @@
-import Link from "next/link";
+import { Link } from "@tanstack/react-router";
 import { styled } from "@phantomstudios/css-components";
 
 import css from "./styles.module.css";
