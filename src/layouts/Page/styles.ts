@@ -1,6 +1,6 @@
 import { styled } from "@phantomstudios/css-components";
 
-import css from "./page.module.css";
+import css from "./styles.module.css";
 
 export const Container = styled("div", {
   css: css.Container,
