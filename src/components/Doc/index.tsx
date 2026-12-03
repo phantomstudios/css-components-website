@@ -1,28 +1,22 @@
-import { getMDXComponent } from "mdx-bundler/client";
-
-import { Frontmatter } from "@/types/frontmatter";
+import type { DocEntry } from "@/content";
 import { components } from "@/components/MDXComponents";
 
 import { Description, DocWrapper } from "./styles";
 
 interface Props {
-  doc: {
-    frontmatter: Frontmatter;
-    code: string;
-  };
+  doc: DocEntry;
 }
 
 const Doc = ({ doc }: Props) => {
-  const Component = getMDXComponent(doc.code);
-
   const {
+    Component,
     frontmatter: { title, description },
   } = doc;
 
   return (
     <DocWrapper>
       <h1>{title}</h1>
-      {doc.frontmatter.description && <Description>{description}</Description>}
+      {description && <Description>{description}</Description>}
       <Component components={components} />
     </DocWrapper>
   );
