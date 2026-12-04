@@ -3,14 +3,16 @@ import { createFileRoute } from "@tanstack/react-router";
 import { getAllFrontmatter } from "@/content";
 
 function getSiteUrl(request: Request) {
+  if (process.env.SITE_URL) {
+    return process.env.SITE_URL;
+  }
   if (process.env.VITE_DOMAIN) {
     return `https://${process.env.VITE_DOMAIN}`;
   }
-  if (process.env.NEXT_PUBLIC_DOMAIN) {
-    return `https://${process.env.NEXT_PUBLIC_DOMAIN}`;
-  }
-  if (process.env.VERCEL_URL) {
-    return `https://${process.env.VERCEL_URL}`;
+  const forwardedHost = request.headers.get("x-forwarded-host");
+  const forwardedProto = request.headers.get("x-forwarded-proto") ?? "https";
+  if (forwardedHost) {
+    return `${forwardedProto}://${forwardedHost}`;
   }
   const { origin } = new URL(request.url);
   return origin.includes("localhost") || origin.includes("127.0.0.1")

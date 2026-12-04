@@ -9,13 +9,11 @@ import viteReact from "@vitejs/plugin-react";
 import { tanstackStart } from "@tanstack/react-start/plugin/vite";
 import mdx from "@mdx-js/rollup";
 
-const siteUrl = process.env.VITE_DOMAIN
-  ? `https://${process.env.VITE_DOMAIN}`
-  : process.env.NEXT_PUBLIC_DOMAIN
-    ? `https://${process.env.NEXT_PUBLIC_DOMAIN}`
-    : process.env.VERCEL_URL
-      ? `https://${process.env.VERCEL_URL}`
-      : "https://www.css-components.net";
+const siteUrl = process.env.SITE_URL
+  ? process.env.SITE_URL
+  : process.env.VITE_DOMAIN
+    ? `https://${process.env.VITE_DOMAIN}`
+    : "https://www.css-components.net";
 
 const docSlugs = fs
   .readdirSync(path.resolve("data/docs"))
@@ -61,7 +59,19 @@ export default defineConfig({
         host: siteUrl,
       },
     }),
-    nitro(),
+    nitro({
+      routeRules: {
+        "/**": {
+          headers: {
+            "X-Content-Type-Options": "nosniff",
+            "X-Frame-Options": "DENY",
+            "X-XSS-Protection": "1; mode=block",
+            "Strict-Transport-Security":
+              "max-age=63072000; includeSubDomains; preload",
+          },
+        },
+      },
+    }),
     viteReact({
       include: /\.(jsx|js|mdx|md|tsx|ts)$/,
     }),
