@@ -8,9 +8,12 @@
 # testing
 /coverage
 
-# next.js
-/.next/
-/out/
+# vite / tanstack start / nitro
+/dist
+/.output
+/.nitro
+/.tanstack
+/.vinxi
 
 # production
 /build
@@ -33,7 +36,3 @@ yarn-error.log*
 
 # typescript
 *.tsbuildinfo
-next-env.d.ts
-
-# sitemaps
-/public/sitemap*.xml
