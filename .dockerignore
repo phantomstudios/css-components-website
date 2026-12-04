@@ -1,0 +1,17 @@
+node_modules
+.git
+.gitignore
+.output
+.nitro
+.tanstack
+.vinxi
+dist
+build
+coverage
+.env*
+*.tsbuildinfo
+.DS_Store
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+.pnpm-debug.log*
