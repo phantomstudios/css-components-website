@@ -1,5 +1,4 @@
-import Link from "next/link";
-import Image from "next/image";
+import { Link } from "@tanstack/react-router";
 
 import { getAllDocsCategories } from "@/content";
 
@@ -11,13 +10,8 @@ const DocsContents = () => {
 
   return (
     <>
-      <Link href="/">
-        <Image
-          src="/logo.svg"
-          alt="CSS Components logo"
-          width={32}
-          height={32}
-        />
+      <Link to="/">
+        <img src="/logo.svg" alt="CSS Components logo" width={32} height={32} />
       </Link>
       <Categories>
         <NavLinks categories={categories} />

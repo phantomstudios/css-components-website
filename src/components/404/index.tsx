@@ -1,4 +1,4 @@
-import Link from "next/link";
+import { Link } from "@tanstack/react-router";
 
 import { NotFoundWrapper } from "./styles";
 
@@ -10,7 +10,7 @@ const NotFound = ({ text }: Props) => {
   return (
     <NotFoundWrapper>
       <h2>{text}</h2>
-      <Link href="/">Go home</Link>
+      <Link to="/">Go home</Link>
     </NotFoundWrapper>
   );
 };

@@ -1,9 +1,4 @@
-"use client";
-
-import React from "react";
-
-import { usePathname } from "next/navigation";
-import Link from "next/link";
+import { Link, useLocation } from "@tanstack/react-router";
 
 import { useDocs } from "@/contexts/docs";
 
@@ -22,7 +17,7 @@ interface Props {
 }
 
 const NavLinks = ({ categories }: Props) => {
-  const pathName = usePathname();
+  const pathName = useLocation({ select: (location) => location.pathname });
   const { setOpen } = useDocs();
 
   return (
@@ -31,10 +26,11 @@ const NavLinks = ({ categories }: Props) => {
         <li key={i}>
           <h2>{category.title}</h2>
           <Docs>
-            {category.docs.map((doc, i) => (
-              <List active={pathName?.endsWith(doc.slug)} key={i}>
+            {category.docs.map((doc) => (
+              <List active={pathName === `/docs/${doc.slug}`} key={doc.slug}>
                 <Link
-                  href={`/docs/${doc.slug}`}
+                  to="/docs/$slug"
+                  params={{ slug: doc.slug }}
                   onClick={() => {
                     setOpen(false);
                   }}

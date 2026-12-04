@@ -1,7 +1,3 @@
-"use client";
-
-import Image from "next/image";
-
 import { ParentProps } from "@/types/base";
 import HamburgerIcon from "@/icons/Hamburger.svg";
 import { useDocs } from "@/contexts/docs";
@@ -15,7 +11,12 @@ const DocsNav = ({ children }: ParentProps) => {
     <>
       <DocsNavTopbar>
         <DocsNavToggle onClick={() => setOpen(!open)}>
-          <Image src={HamburgerIcon} alt="Toggle navigation" />
+          <img
+            src={HamburgerIcon}
+            alt="Toggle navigation"
+            width={21}
+            height={19}
+          />
         </DocsNavToggle>
       </DocsNavTopbar>
       <DocsNavWrapper open={open}>{children}</DocsNavWrapper>
