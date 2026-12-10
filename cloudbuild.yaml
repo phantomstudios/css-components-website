@@ -1,0 +1,24 @@
+# BCID / SLSA verified build for Cloud Run deployment by immutable @sha256 digest
+steps:
+  - name: gcr.io/cloud-builders/docker
+    args:
+      - build
+      - --build-arg
+      - SITE_URL=${_SITE_URL}
+      - -t
+      - ${_REGION}-docker.pkg.dev/${PROJECT_ID}/${_ARTIFACT_REGISTRY_REPO}/${_SERVICE_NAME}:${_IMAGE_TAG}
+      - .
+
+images:
+  - ${_REGION}-docker.pkg.dev/${PROJECT_ID}/${_ARTIFACT_REGISTRY_REPO}/${_SERVICE_NAME}:${_IMAGE_TAG}
+
+substitutions:
+  _REGION: europe-west2
+  _ARTIFACT_REGISTRY_REPO: css-components-website-staging
+  _SERVICE_NAME: css-components-website-staging
+  _IMAGE_TAG: latest
+  _SITE_URL: https://www.css-components.net
+
+options:
+  requestedVerifyOption: VERIFIED
+  logging: CLOUD_LOGGING_ONLY
